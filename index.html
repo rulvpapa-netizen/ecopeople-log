@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <title>에코피플 설치팀</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1b5e20">
@@ -18,21 +18,40 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      overscroll-behavior: none;
       background: #f3f6f4;
     }
-    iframe {
+    #appFrame {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       border: none;
       width: 100%;
       height: 100%;
-      height: 100dvh;
       display: block;
     }
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbynEjnJI0lVa0usleeznyL4XSLWKPYZVMgL-li3_62MYhQZHAR5FUZ-PlqxU_jq6ceI/exec"></iframe>
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbynEjnJI0lVa0usleeznyL4XSLWKPYZVMgL-li3_62MYhQZHAR5FUZ-PlqxU_jq6ceI/exec"></iframe>
+  <script>
+    (function () {
+      const frame = document.getElementById('appFrame');
+      function syncViewport() {
+        if (window.visualViewport) {
+          frame.style.height = Math.round(window.visualViewport.height) + 'px';
+          frame.style.top = Math.round(window.visualViewport.offsetTop) + 'px';
+        } else {
+          frame.style.height = window.innerHeight + 'px';
+          frame.style.top = '0px';
+        }
+      }
+      syncViewport();
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewport);
+        window.visualViewport.addEventListener('scroll', syncViewport);
+      }
+      window.addEventListener('resize', syncViewport);
+    })();
+  </script>
 </body>
 </html>
