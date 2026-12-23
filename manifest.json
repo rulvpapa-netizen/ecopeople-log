@@ -1,0 +1,21 @@
+{
+  "name": "에코피플 설치팀",
+  "short_name": "에코피플",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#1b5e20",
+  "icons": [
+    {
+      "src": "./icon.png.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "./icon.png.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}
